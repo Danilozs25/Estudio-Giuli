@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secundaria Activa | Matemáticas 7° y 8°</title>
+    
+    <!-- Tailwind CSS vía CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Configuración personalizada de Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1e3a8a',    /* Azul institucional */
+                        secondary: '#059669',  /* Verde aprendizaje */
+                        accent: '#d97706',     /* Naranja para pistas */
+                        background: '#f3f4f6'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- FontAwesome para íconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- MathJax para renderizado de fórmulas matemáticas -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <style>
+        /* CSS Module: styles.css */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .view-section { display: none; opacity: 0; transition: opacity 0.3s ease-in-out; }
+        .view-section.active { display: block; opacity: 1; animation: fadeIn 0.4s ease-in-out; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .option-btn { transition: all 0.2s ease; }
+        .option-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
+        .option-btn:disabled { cursor: not-allowed; }
+        
+        .hint-box { animation: slideDown 0.3s ease-out; }
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-background text-gray-800 flex flex-col min-h-screen">
+
+    <!-- Módulo: Interfaz Base (Header) -->
+    <header class="bg-primary text-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2 cursor-pointer" onclick="Navigation.goTo('dashboard')">
+                <i class="fa-solid fa-square-root-variable text-2xl"></i>
+                <h1 class="text-xl md:text-2xl font-bold tracking-wide">Secundaria Activa</h1>
+            </div>
+            <nav class="hidden md:flex space-x-6">
+                <button onclick="Navigation.goTo('grado7')" class="nav-link hover:text-green-300 transition font-semibold" data-target="grado7">Grado 7°</button>
+                <button onclick="Navigation.goTo('grado8')" class="nav-link hover:text-green-300 transition font-semibold" data-target="grado8">Grado 8°</button>
+            </nav>
+            <button class="md:hidden text-white text-2xl focus:outline-none" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+        <!-- Menú Móvil -->
+        <div id="mobile-menu" class="hidden md:hidden bg-blue-900 pb-4 px-4">
+            <button onclick="Navigation.goTo('grado7'); document.getElementById('mobile-menu').classList.add('hidden')" class="block w-full text-left py-2 font-semibold">Grado 7°</button>
+            <button onclick="Navigation.goTo('grado8'); document.getElementById('mobile-menu').classList.add('hidden')" class="block w-full text-left py-2 font-semibold">Grado 8°</button>
+        </div>
+    </header>
+
+    <!-- Módulo: Contenedor SPA -->
+    <main class="flex-grow container mx-auto px-4 py-8">
+        
+        <!-- VISTA: Dashboard -->
+        <section id="dashboard" class="view-section active">
+            <div class="text-center max-w-4xl mx-auto mt-8">
+                <h2 class="text-4xl font-extrabold text-gray-900 mb-6">Plan Maestro de Aprendizaje</h2>
+                <p class="text-lg text-gray-600 mb-10 leading-relaxed">
+                    Basado en los <span class="font-bold text-primary">Derechos Básicos de Aprendizaje (DBA)</span>. 
+                    Selecciona tu grado para iniciar. Recuerda: en esta plataforma no te daremos la respuesta de inmediato; si fallas, te daremos una pista para que descubras la lógica matemática por ti mismo.
+                </p>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="bg-white p-8 rounded-2xl shadow-lg border-t-4 border-secondary hover:shadow-2xl transition cursor-pointer transform hover:-translate-y-1" onclick="Navigation.goTo('grado7')">
+                        <div class="text-4xl text-secondary mb-4"><i class="fa-solid fa-chart-pie"></i></div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-2">Grado 7°</h3>
+                        <p class="text-gray-500 mb-4 text-sm">Pensamiento numérico, variacional y aleatorio.</p>
+                        <ul class="text-left text-sm text-gray-600 space-y-2 mb-6 ml-4 list-disc">
+                            <li>Números Racionales en contextos rurales.</li>
+                            <li>Proporcionalidad y magnitudes.</li>
+                            <li>Estadística Descriptiva.</li>
+                        </ul>
+                        <button class="w-full bg-secondary text-white py-2 rounded-lg font-semibold hover:bg-green-700 transition">Iniciar Retos</button>
+                    </div>
+                    
+                    <div class="bg-white p-8 rounded-2xl shadow-lg border-t-4 border-primary hover:shadow-2xl transition cursor-pointer transform hover:-translate-y-1" onclick="Navigation.goTo('grado8')">
+                        <div class="text-4xl text-primary mb-4"><i class="fa-solid fa-calculator"></i></div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-2">Grado 8°</h3>
+                        <p class="text-gray-500 mb-4 text-sm">Pensamiento algebraico y espacial.</p>
+                        <ul class="text-left text-sm text-gray-600 space-y-2 mb-6 ml-4 list-disc">
+                            <li>Expresiones Algebraicas y Factorización.</li>
+                            <li>Productos Notables.</li>
+                            <li>Teorema de Pitágoras y de Tales.</li>
+                        </ul>
+                        <button class="w-full bg-primary text-white py-2 rounded-lg font-semibold hover:bg-blue-800 transition">Iniciar Retos</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VISTA: Grado 7 -->
+        <section id="grado7" class="view-section">
+            <div class="mb-8 flex items-center justify-between">
+                <div>
+                    <h2 class="text-3xl font-bold text-secondary flex items-center"><i class="fa-solid fa-chart-pie mr-3"></i>Grado 7°</h2>
+                    <p class="text-gray-600 mt-2">Resuelve los siguientes problemas contextualizados en el mundo real.</p>
+                </div>
+                <div class="text-right bg-white px-4 py-2 rounded-lg shadow">
+                    <span class="text-sm text-gray-500 font-bold block">Progreso</span>
+                    <span id="progress-7" class="text-xl font-extrabold text-secondary">0 / 4</span>
+                </div>
+            </div>
+            <div id="quiz-container-7" class="space-y-6"></div>
+        </section>
+
+        <!-- VISTA: Grado 8 -->
+        <section id="grado8" class="view-section">
+            <div class="mb-8 flex items-center justify-between">
+                <div>
+                    <h2 class="text-3xl font-bold text-primary flex items-center"><i class="fa-solid fa-calculator mr-3"></i>Grado 8°</h2>
+                    <p class="text-gray-600 mt-2">Álgebra y Teoremas. Atención a las explicaciones previas en los niveles avanzados.</p>
+                </div>
+                <div class="text-right bg-white px-4 py-2 rounded-lg shadow">
+                    <span class="text-sm text-gray-500 font-bold block">Progreso</span>
+                    <span id="progress-8" class="text-xl font-extrabold text-primary">0 / 8</span>
+                </div>
+            </div>
+            <div id="quiz-container-8" class="space-y-6"></div>
+        </section>
+
+    </main>
+
+    <footer class="bg-gray-800 text-gray-300 text-center py-6 mt-auto">
+        <p class="text-sm"><i class="fa-solid fa-book-open mr-2"></i>Plataforma alineada con los Derechos Básicos de Aprendizaje (DBA) - Colombia.</p>
+    </footer>
+
+    <!-- INICIO DE SCRIPTS MODULARES -->
+    <script>
+        /**
+         * MÓDULO: data.js (Base de datos pedagógica)
+         * Contiene los ejercicios estructurados por grados, con pistas (para feedback) y explicaciones previas.
+         */
+        const Database = {
+            7: [
+                {
+                    id: 71,
+                    tema: "Números Racionales",
+                    pregunta: "En una finca cafetera, Don Jorge dividió su terreno de tal forma que destinó $\\frac{2}{5}$ para cultivar café y $\\frac{1}{3}$ para cultivar plátano. ¿Qué fracción total de la finca está cultivada?",
+                    opciones: ["$\\frac{3}{8}$", "$\\frac{11}{15}$", "$\\frac{3}{15}$", "$\\frac{10}{15}$"],
+                    correcta: 1,
+                    pista: "Pista Pedagógica: Recuerda que para sumar fracciones con diferente denominador (5 y 3), debes encontrar el Mínimo Común Múltiplo (m.c.m) para igualar los denominadores antes de sumar."
+                },
+                {
+                    id: 72,
+                    tema: "Números Enteros",
+                    pregunta: "A las 6:00 a.m. en el Páramo de Sumapaz la temperatura era de $-4^{\\circ}C$. Al mediodía la temperatura subió $12^{\\circ}C$. ¿Cuál fue la temperatura al mediodía?",
+                    opciones: ["$-16^{\\circ}C$", "$8^{\\circ}C$", "$-8^{\\circ}C$", "$16^{\\circ}C$"],
+                    correcta: 1,
+                    pista: "Pista Pedagógica: Imagina una recta numérica o un termómetro. Si estás en el piso -4 y subes 12 pisos, cruzas el cero. Operación: signos diferentes se restan y queda el signo del mayor."
+                },
+                {
+                    id: 73,
+                    tema: "Proporcionalidad",
+                    pregunta: "Para alimentar a 30 gallinas durante una semana, Doña Marta usa 15 kg de maíz. Si compra 10 gallinas más, ¿cuántos kilogramos de maíz necesitará para alimentarlas a todas durante una semana?",
+                    opciones: ["20 kg", "150 kg", "25 kg", "5 kg"],
+                    correcta: 0,
+                    pista: "Pista Pedagógica: Es una regla de tres directa. Si aumentan las gallinas (ahora son 40 en total), aumentará la cantidad de maíz. Plantea: 30 es a 15, como 40 es a 'x'."
+                },
+                {
+                    id: 74,
+                    tema: "Estadística Descriptiva",
+                    pregunta: "Se encuestó a 5 estudiantes sobre su edad: 12, 13, 12, 14, 14. ¿Cuál es el promedio (media aritmética) de sus edades?",
+                    opciones: ["12", "13", "14", "13.5"],
+                    correcta: 1,
+                    pista: "Pista Pedagógica: El promedio no es el número que más se repite (esa es la moda). Para hallar la media, debes sumar todos los datos y dividir el resultado entre el total de estudiantes (5)."
+                }
+            ],
+            8: [
+                {
+                    id: 81,
+                    tema: "Expresiones Algebraicas",
+                    pregunta: "Traduce al lenguaje algebraico: 'El doble del cuadrado de un número, disminuido en 5'.",
+                    opciones: ["$(2x)^2 - 5$", "$2x^2 - 5$", "$x^2 - 2(5)$", "$2(x-5)^2$"],
+                    correcta: 1,
+                    pista: "Pista Pedagógica: Analiza por partes. 'El cuadrado de un número' es $x^2$. 'El doble de eso' significa multiplicarlo por 2, es decir $2x^2$. Luego le restas 5."
+                },
+                {
+                    id: 82,
+                    tema: "Productos Notables",
+                    pregunta: "Desarrolla el siguiente binomio al cuadrado: $(x + 4)^2$",
+                    opciones: ["$x^2 + 16$", "$x^2 + 4x + 16$", "$x^2 + 8x + 16$", "$x^2 + 8x + 8$"],
+                    correcta: 2,
+                    pista: "Pista Pedagógica: ¡Cuidado! Un binomio al cuadrado NO es solo elevar cada término al cuadrado. La regla es: 'El cuadrado del primero ($x^2$), más el doble del primero por el segundo ($2 \\cdot x \\cdot 4$), más el cuadrado del segundo'."
+                },
+                {
+                    id: 83,
+                    tema: "Factorización (Factor Común)",
+                    pregunta: "Factoriza la siguiente expresión: $6a^3b^2 - 9a^2b^3$",
+                    opciones: ["$3a^2b^2(2a - 3b)$", "$3ab(2a^2 - 3b^2)$", "$3a^2b^2(2a + 3b)$", "$6a^2b^2(a - 3b)$"],
+                    correcta: 0,
+                    pista: "Pista Pedagógica: Busca el máximo común divisor de los números (entre 6 y 9 es 3) y las letras con el *menor* exponente común ($a^2$ y $b^2$). Ese es tu factor común."
+                },
+                // EJERCICIOS CON EXPLICACIÓN PREVIA (LOS ÚLTIMOS 5)
+                {
+                    id: 84,
+                    tema: "Factorización (Diferencia de Cuadrados)",
+                    explicacionPrevia: "<strong>Concepto Clave:</strong> Una diferencia de cuadrados tiene la forma $a^2 - b^2$. Para factorizarla, se extrae la raíz cuadrada de ambos términos y se construyen dos paréntesis conjugados: $(a + b)(a - b)$.<br><br><em>Ejemplo:</em> $x^2 - 25 = (x + 5)(x - 5)$",
+                    pregunta: "Factoriza: $4x^2 - 49y^2$",
+                    opciones: ["$(2x - 7y)^2$", "$(4x + 49y)(4x - 49y)$", "$(2x + 7y)(2x - 7y)$", "$(2x - 7)(2x + 7)$"],
+                    correcta: 2,
+                    pista: "Pista Pedagógica: Saca la raíz cuadrada exacta a $4x^2$ (que es $2x$) y a $49y^2$ (que es $7y$). Luego agrúpalos en un paréntesis sumando y en otro restando."
+                },
+                {
+                    id: 85,
+                    tema: "Factorización (Trinomios)",
+                    explicacionPrevia: "<strong>Concepto Clave:</strong> Para factorizar un trinomio de la forma $x^2 + bx + c$, abrimos dos paréntesis $(x \\pm \\_)(x \\pm \\_)$. Debemos buscar dos números que <strong>multiplicados den 'c'</strong> y <strong>sumados/restados den 'b'</strong>.",
+                    pregunta: "Factoriza el trinomio: $x^2 - 5x + 6$",
+                    opciones: ["$(x - 3)(x - 2)$", "$(x + 3)(x + 2)$", "$(x - 6)(x + 1)$", "$(x - 1)(x - 5)$"],
+                    correcta: 0,
+                    pista: "Pista Pedagógica: Ojo con los signos. Necesitamos dos números que multiplicados den $+6$ (ambos deben tener el mismo signo) y que sumados den $-5$. Esos números son $-3$ y $-2$."
+                },
+                {
+                    id: 86,
+                    tema: "Teorema de Pitágoras (Hipotenusa)",
+                    explicacionPrevia: "<strong>Concepto Clave:</strong> El Teorema de Pitágoras establece que en un triángulo rectángulo, el cuadrado de la hipotenusa (el lado más largo, $c$) es igual a la suma de los cuadrados de los catetos ($a$ y $b$). Fórmula: $c^2 = a^2 + b^2$.",
+                    pregunta: "Un terreno rectangular mide 30 m de largo y 40 m de ancho. Si queremos cruzarlo diagonalmente, ¿cuántos metros caminaremos?",
+                    opciones: ["70 m", "50 m", "100 m", "1200 m"],
+                    correcta: 1,
+                    pista: "Pista Pedagógica: La diagonal divide el rectángulo en dos triángulos rectángulos. Aplica Pitágoras: $c^2 = 30^2 + 40^2$. Recuerda sacar la raíz cuadrada al final."
+                },
+                {
+                    id: 87,
+                    tema: "Teorema de Pitágoras (Cateto)",
+                    explicacionPrevia: "<strong>Concepto Clave:</strong> Si ya conoces la hipotenusa ($c$) y necesitas hallar un cateto (por ejemplo $a$), debes despejar la fórmula de Pitágoras, quedando como una resta: $a^2 = c^2 - b^2$.",
+                    pregunta: "Una escalera de 5 metros está apoyada contra una pared. Si la base de la escalera está a 3 metros de la pared, ¿a qué altura de la pared llega la escalera?",
+                    opciones: ["2 m", "16 m", "4 m", "8 m"],
+                    correcta: 2,
+                    pista: "Pista Pedagógica: Conoces la hipotenusa (5m) y un cateto (3m). Tienes que restar sus cuadrados: $5^2 - 3^2$. Lo que obtengas, sácale raíz cuadrada."
+                },
+                {
+                    id: 88,
+                    tema: "Teorema de Tales",
+                    explicacionPrevia: "<strong>Concepto Clave:</strong> El Teorema de Tales indica que si trazamos una línea paralela a uno de los lados de un triángulo, obtenemos otro triángulo semejante. Por tanto, sus lados son <strong>proporcionales</strong>. <br><br>Es decir: $\\frac{\\text{Lado Mayor}}{\\text{Lado Menor}} = \\frac{\\text{Base Mayor}}{\\text{Base Menor}}$",
+                    pregunta: "Un poste de luz de 6m de altura proyecta una sombra de 2m. A la misma hora, un árbol proyecta una sombra de 3m. ¿Cuál es la altura del árbol?",
+                    opciones: ["4 m", "9 m", "12 m", "18 m"],
+                    correcta: 1,
+                    pista: "Pista Pedagógica: Usa la proporción geométrica de Tales. Plantea: 'Si a 2m de sombra le corresponden 6m de altura, a 3m de sombra le corresponden 'x' de altura'. Es decir: $\\frac{6}{2} = \\frac{x}{3}$."
+                }
+            ]
+        };
+
+        /**
+         * MÓDULO: mathRenderer.js
+         * Integración y configuración de MathJax para SPA.
+         */
+        const MathRenderer = {
+            render: function() {
+                if (window.MathJax && window.MathJax.typesetPromise) {
+                    window.MathJax.typesetPromise().catch((err) => console.log('MathJax Error:', err.message));
+                }
+            }
+        };
+
+        /**
+         * MÓDULO: quizEngine.js
+         * Lógica central de evaluación, estado del usuario y pistas pedagógicas.
+         */
+        const QuizEngine = {
+            state: {
+                7: {}, // id_ejercicio: true (si ya se respondió correctamente)
+                8: {}
+            },
+
+            init: function(grade) {
+                const container = document.getElementById(`quiz-container-${grade}`);
+                container.innerHTML = '';
+                let progress = 0;
+
+                Database[grade].forEach((q, index) => {
+                    if(this.state[grade][q.id]) progress++;
+                    container.appendChild(this.createCard(grade, q, index + 1));
+                });
+
+                this.updateProgress(grade, progress, Database[grade].length);
+                MathRenderer.render();
+            },
+
+            createCard: function(grade, q, number) {
+                const div = document.createElement('div');
+                const isAnswered = this.state[grade][q.id];
+                const bgBorder = isAnswered ? 'border-green-500 bg-green-50' : 'border-gray-200 bg-white';
+                
+                div.className = `p-6 rounded-xl shadow-md border-2 ${bgBorder} relative`;
+                div.id = `card-${q.id}`;
+
+                let contentHtml = '';
+
+                // Lógica de "Explicación Previa" (Bloqueo del ejercicio hasta que se lee)
+                if (q.explicacionPrevia && !isAnswered) {
+                    contentHtml += `
+                        <div id="expl-${q.id}" class="bg-blue-50 border-l-4 border-primary p-5 mb-4 rounded shadow-sm">
+                            <h4 class="font-bold text-primary mb-2"><i class="fa-solid fa-chalkboard-user mr-2"></i>Explicación Previa Obligatoria</h4>
+                            <p class="text-sm text-gray-700 mb-4">${q.explicacionPrevia}</p>
+                            <button onclick="QuizEngine.unlockQuestion(${q.id})" class="bg-primary text-white px-4 py-2 rounded font-semibold text-sm hover:bg-blue-700 transition">
+                                <i class="fa-solid fa-unlock mr-2"></i>Entendido, quiero resolver el ejercicio
+                            </button>
+                        </div>
+                    `;
+                }
+
+                // Cuerpo del ejercicio (Oculto inicialmente si hay explicación previa)
+                const hiddenClass = (q.explicacionPrevia && !isAnswered) ? 'hidden' : '';
+                
+                contentHtml += `
+                    <div id="quest-${q.id}" class="${hiddenClass}">
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="text-xs font-bold uppercase tracking-wider text-gray-500">#${number} - ${q.tema}</span>
+                            ${isAnswered ? '<i class="fa-solid fa-circle-check text-green-500 text-xl"></i>' : ''}
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-800 mb-5">${q.pregunta}</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                `;
+
+                // Renderizar Opciones
+                q.opciones.forEach((opt, idx) => {
+                    const isCorrectOpt = isAnswered && idx === q.correcta;
+                    const btnClass = isCorrectOpt ? 'bg-green-200 border-green-500 text-green-900 font-bold' 
+                                   : (isAnswered ? 'bg-gray-100 border-gray-200 text-gray-400' : 'bg-white border-gray-300 hover:border-blue-400 hover:bg-blue-50');
+                    
+                    contentHtml += `
+                        <button id="btn-${q.id}-${idx}" 
+                                onclick="QuizEngine.checkAnswer(${grade}, ${q.id}, ${idx}, ${q.correcta})" 
+                                class="option-btn text-left p-4 rounded-lg border-2 ${btnClass} transition"
+                                ${isAnswered ? 'disabled' : ''}>
+                            <span class="font-bold mr-2">${String.fromCharCode(65 + idx)}.</span> ${opt}
+                        </button>
+                    `;
+                });
+
+                contentHtml += `
+                        </div>
+                        <!-- Contenedor para Pistas/Feedback -->
+                        <div id="feedback-${q.id}" class="mt-4 hidden hint-box"></div>
+                    </div>
+                `;
+
+                div.innerHTML = contentHtml;
+                return div;
+            },
+
+            unlockQuestion: function(qId) {
+                document.getElementById(`expl-${qId}`).classList.add('hidden');
+                document.getElementById(`quest-${qId}`).classList.remove('hidden');
+                document.getElementById(`quest-${qId}`).classList.add('fadeIn');
+                MathRenderer.render(); // Re-renderizar si es necesario
+            },
+
+            checkAnswer: function(grade, qId, selectedIdx, correctIdx) {
+                if (this.state[grade][qId]) return; // Evitar re-clicks si ya está resuelto
+
+                const feedbackDiv = document.getElementById(`feedback-${qId}`);
+                const qData = Database[grade].find(q => q.id === qId);
+
+                if (selectedIdx === correctIdx) {
+                    // Correcto
+                    this.state[grade][qId] = true;
+                    feedbackDiv.innerHTML = `<div class="bg-green-100 border-l-4 border-green-500 text-green-800 p-4 rounded"><i class="fa-solid fa-thumbs-up mr-2"></i>¡Excelente deducción! Respuesta correcta.</div>`;
+                    feedbackDiv.classList.remove('hidden');
+                    
+                    // Actualizar estilos visuales
+                    this.init(grade); // Recargar la vista para bloquear botones y actualizar progreso
+                } else {
+                    // Incorrecto -> Pista Pedagógica
+                    const btnWrong = document.getElementById(`btn-${qId}-${selectedIdx}`);
+                    btnWrong.classList.add('bg-red-50', 'border-red-400', 'text-red-700');
+                    btnWrong.disabled = true;
+
+                    feedbackDiv.innerHTML = `<div class="bg-orange-50 border-l-4 border-accent text-orange-900 p-4 rounded"><i class="fa-solid fa-lightbulb text-accent mr-2"></i><strong>Intenta de nuevo.</strong> ${qData.pista}</div>`;
+                    feedbackDiv.classList.remove('hidden');
+                    MathRenderer.render();
+                }
+            },
+
+            updateProgress: function(grade, current, total) {
+                document.getElementById(`progress-${grade}`).innerText = `${current} / ${total}`;
+            }
+        };
+
+        /**
+         * MÓDULO: navigation.js
+         * Controla el enrutamiento de la SPA sin recargar la página.
+         */
+        const Navigation = {
+            goTo: function(viewId) {
+                // Ocultar todas las vistas
+                document.querySelectorAll('.view-section').forEach(section => {
+                    section.classList.remove('active');
+                });
+                
+                // Limpiar nav links
+                document.querySelectorAll('.nav-link').forEach(link => {
+                    link.classList.remove('text-green-300', 'border-b-2', 'border-green-300');
+                });
+
+                // Mostrar la vista deseada
+                document.getElementById(viewId).classList.add('active');
+
+                // Resaltar el nav link si corresponde
+                const activeLink = document.querySelector(`[data-target="${viewId}"]`);
+                if(activeLink) {
+                    activeLink.classList.add('text-green-300', 'border-b-2', 'border-green-300');
+                }
+
+                // Cargar datos específicos si es una vista de grado
+                if (viewId === 'grado7') QuizEngine.init(7);
+                if (viewId === 'grado8') QuizEngine.init(8);
+                
+                window.scrollTo(0,0);
+            }
+        };
+
+        /**
+         * MÓDULO: app.js (Inicializador)
+         */
+        document.addEventListener('DOMContentLoaded', () => {
+            // Inicialmente cargamos el dashboard (ya está visible en HTML por el class 'active')
+            MathRenderer.render();
+        });
+
+    </script>
+</body>
+</html>
